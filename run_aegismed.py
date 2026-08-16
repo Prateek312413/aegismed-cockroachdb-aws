@@ -35,7 +35,7 @@ def main():
     logger.info(f"Clinician Console running at: http://localhost:{args.port}")
     logger.info("=" * 60)
 
-    uvicorn.run("aegismed.main:app", host=args.host, port=args.port, reload=args.reload)
+    uvicorn.run("aegismed.main:app", host=args.host, port=args.port, reload=False)
 
 
 if __name__ == "__main__":
