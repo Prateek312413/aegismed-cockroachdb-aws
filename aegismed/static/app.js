@@ -540,13 +540,13 @@ function renderTrajectoryCanvas() {
     ctx.fill();
   });
 
-  // Annotate Legend
-  ctx.fillStyle = '#9ca3af';
+  // Annotate Legend (Clean stacked layout)
   ctx.font = '9px Plus Jakarta Sans, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('● Historical Obs (Serum Creatinine)', canvas.width - padRight - 100, padTop + 8);
+  ctx.fillStyle = '#10b981';
+  ctx.fillText('● Historical Obs (Creatinine)', canvas.width - padRight, padTop + 2);
   ctx.fillStyle = '#60a5fa';
-  ctx.fillText('-- GP Posterior Mean (±95% CI)', canvas.width - padRight, padTop + 8);
+  ctx.fillText('--- GP Posterior Mean (±95% CI)', canvas.width - padRight, padTop + 14);
 }
 
 async function simulateLateTelemetry() {
