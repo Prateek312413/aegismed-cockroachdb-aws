@@ -575,10 +575,13 @@ async function simulateLateTelemetry() {
 
     const data = await res.json();
 
+    const count = data['subsequent_episodes_re-evaluated'] || 0;
+    const epText = count === 1 ? '1 subsequent episode' : `${count} subsequent episodes`;
+
     alertBox.classList.remove('hidden');
     alertBox.innerHTML = `
       <strong>⚡ CockroachDB Late-Telemetry Reconciled:</strong> 
-      Ingested delayed observation dated -250 days. Re-evaluated ${data['subsequent_episodes_re-evaluated']} subsequent episodes in CockroachDB. 
+      Ingested delayed observation dated -250 days. Re-evaluated ${epText} in CockroachDB. 
       Updated Bayesian GPR uncertainty bands.
     `;
 
