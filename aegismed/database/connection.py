@@ -17,30 +17,25 @@ logging.basicConfig(level=logging.INFO)
 # Determine Engine
 def create_app_engine():
     """Attempts to connect to CockroachDB, falls back to SQLite if unreachable."""
-    # Attempt CockroachDB connection
     try:
         db_url = settings.COCKROACH_DB_URL
-        # Normalize cockroachdb:// to postgresql+psycopg2:// if needed by SQLAlchemy
         if db_url.startswith("cockroachdb://"):
             pg_url = db_url.replace("cockroachdb://", "postgresql+psycopg2://")
         else:
             pg_url = db_url
             
-        logger.info(f"Attempting connection to CockroachDB at: {db_url.split('@')[-1] if '@' in db_url else db_url}")
         test_engine = create_engine(
             pg_url,
             pool_pre_ping=True,
             pool_size=10,
             max_overflow=20,
-            connect_args={"connect_timeout": 3}
+            connect_args={"connect_timeout": 2}
         )
-        # Test connection
         with test_engine.connect() as conn:
             logger.info("Successfully connected to CockroachDB distributed cluster!")
         return test_engine, "COCKROACHDB"
-    except Exception as e:
+    except Exception:
         if settings.USE_FALLBACK_DB_IF_UNAVAILABLE:
-            logger.warning(f"CockroachDB connection unavailable ({e}). Initializing high-performance Local Memory Engine.")
             sqlite_url = f"sqlite:///{settings.SQLITE_FALLBACK_PATH}"
             fallback_engine = create_engine(
                 sqlite_url,
@@ -48,7 +43,8 @@ def create_app_engine():
             )
             return fallback_engine, "LOCAL_FALLBACK"
         else:
-            raise e
+            raise
+
 
 
 engine, active_backend = create_app_engine()
